@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Bubu 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rose: #e8304a; --deep-rose: #c41a36; --blush: #fce4ec;
+      --cream: #fff8f0; --gold: #d4a853; --dark: #1a0a0e; --text: #4a1520;
+    }
+    body {
+      min-height: 100vh; background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; overflow: hidden; position: relative;
+    }
+    .petals-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    .petal {
+      position: absolute; top: -60px; font-size: 1.4rem;
+      animation: fall linear infinite; opacity: 0.6; user-select: none;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-60px) rotate(0deg);   opacity: 0.8; }
+      100% { transform: translateY(110vh)  rotate(360deg); opacity: 0;   }
+    }
+    .glow-orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+    .glow-orb.a { width:420px;height:420px;background:rgba(232,48,74,0.18);top:-80px;left:-100px;animation:orb 8s ease-in-out infinite alternate; }
+    .glow-orb.b { width:300px;height:300px;background:rgba(212,168,83,0.12);bottom:0;right:-60px;animation:orb 11s ease-in-out infinite alternate-reverse; }
+    @keyframes orb { from{transform:translate(0,0);}to{transform:translate(40px,30px);} }
+
+    .card {
+      position: relative; z-index: 10;
+      background: linear-gradient(145deg,#fff8f0 0%,#fce4ec 55%,#fff0f3 100%);
+      border: 1.5px solid rgba(212,168,83,0.45); border-radius: 28px;
+      padding: 48px 44px 44px; max-width: 520px; width: 92vw;
+      box-shadow: 0 0 0 1px rgba(212,168,83,0.15),0 8px 40px rgba(26,10,14,0.55),0 2px 8px rgba(232,48,74,0.18);
+      text-align: center; overflow: hidden;
+    }
+    .card::before {
+      content:''; position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23e8304a' opacity='0.08'/%3E%3C/svg%3E") repeat;
+      pointer-events:none;
+    }
+    .deco-bar { position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,transparent,var(--gold),var(--rose),var(--gold),transparent); }
+
+    /* progress dots */
+    .progress { display:flex;gap:9px;justify-content:center;margin-bottom:20px; }
+    .dot { width:9px;height:9px;border-radius:50%;background:rgba(196,26,54,0.18);transition:all 0.4s; }
+    .dot.active { background:var(--rose);transform:scale(1.35); }
+    .dot.done   { background:var(--gold); }
+
+    .screen { display:none; animation:fadeIn 0.65s ease forwards; }
+    .screen.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);} }
+
+    .deco-icon { font-size:2.6rem;margin-bottom:12px;display:block;animation:heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1);}14%{transform:scale(1.18);}28%{transform:scale(1);}42%{transform:scale(1.12);} }
+
+    h1 { font-family:'Playfair Display',serif;font-size:clamp(1.55rem,5vw,2.2rem);color:var(--deep-rose);line-height:1.28;margin-bottom:10px;font-style:italic; }
+    h1 span { color:var(--gold);font-style:normal; }
+
+    .subtitle { font-size:1.02rem;color:var(--text);font-style:italic;opacity:0.78;margin-bottom:20px;line-height:1.72; }
+    .big-q { font-family:'Playfair Display',serif;font-size:clamp(1.2rem,4vw,1.65rem);color:var(--deep-rose);font-style:italic;margin:6px 0 18px;line-height:1.35; }
+
+    .divider { display:flex;align-items:center;gap:12px;margin:14px 0;color:rgba(74,21,32,0.35);font-size:0.9rem; }
+    .divider::before,.divider::after { content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,168,83,0.4),transparent); }
+
+    .badge { display:inline-block;background:linear-gradient(135deg,var(--gold),#b8860b);color:#fff;font-family:'Playfair Display',serif;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;padding:5px 16px;border-radius:50px;margin-bottom:14px; }
+
+    /* buttons */
+    .btn { display:inline-block;padding:12px 28px;border:none;border-radius:50px;font-family:'Cormorant Garamond',serif;font-size:1.08rem;letter-spacing:0.04em;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;margin:5px 4px; }
+    .btn::after { content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);opacity:0;transition:opacity 0.2s; }
+    .btn:hover::after { opacity:1; }
+
+    .btn-primary { background:linear-gradient(135deg,var(--rose),var(--deep-rose));color:#fff;box-shadow:0 4px 18px rgba(196,26,54,0.4); }
+    .btn-primary:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,26,54,0.5); }
+
+    .btn-yes { background:linear-gradient(135deg,#e8304a,#a80024);color:#fff;box-shadow:0 4px 20px rgba(196,26,54,0.38); }
+    .btn-yes:hover { transform:translateY(-3px) scale(1.04);box-shadow:0 10px 28px rgba(196,26,54,0.55); }
+    .btn-yes.gold  { background:linear-gradient(135deg,#d4a853,#a07820);box-shadow:0 4px 20px rgba(160,120,32,0.38); }
+    .btn-yes.gold:hover { box-shadow:0 10px 28px rgba(160,120,32,0.55); }
+    .btn-yes.soft  { background:linear-gradient(135deg,#e06080,#b02050);box-shadow:0 4px 20px rgba(176,32,80,0.38); }
+    .btn-yes.big {
+      padding:15px 40px;font-size:1.2rem;
+      background:linear-gradient(135deg,#ff3a5c,#c41a36);
+      box-shadow:0 6px 24px rgba(196,26,54,0.5);
+      animation:pulse-yes 2s ease-in-out infinite;
+    }
+    @keyframes pulse-yes { 0%,100%{box-shadow:0 6px 24px rgba(196,26,54,0.5);}50%{box-shadow:0 10px 36px rgba(196,26,54,0.75);} }
+
+    .btn-no { background:#e8d0d4;color:#9a6069;cursor:not-allowed !important;font-size:0.9rem;padding:10px 24px; }
+    .btn-no:active { transform:none !important; }
+    .no-shake { animation:shake 0.45s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0);}20%{transform:translateX(-8px);}40%{transform:translateX(8px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);} }
+
+    .btn-group { margin-top:18px; }
+    p.note { font-size:0.8rem;color:var(--text);opacity:0.4;margin-top:10px; }
+
+    .kartik-box { background:rgba(232,48,74,0.07);border:1px dashed rgba(212,168,83,0.38);border-radius:16px;padding:13px 16px;margin:8px 0 16px; }
+    .kartik-box p { font-size:0.95rem;color:var(--text);font-style:italic;line-height:1.65; }
+
+    .final-heart { font-size:4rem;animation:pop 0.5s cubic-bezier(0.36,0.07,0.19,0.97);display:block;margin-bottom:10px; }
+    @keyframes pop { 0%{transform:scale(0);}60%{transform:scale(1.35);}100%{transform:scale(1);} }
+
+    .shimmer-text { background:linear-gradient(90deg,var(--deep-rose) 0%,var(--gold) 50%,var(--deep-rose) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite; }
+    @keyframes shimmer { to{background-position:200% center;} }
+
+    .conf { position:absolute;width:10px;height:10px;border-radius:2px;animation:confFall 2s ease-out forwards;opacity:0; }
+    @keyframes confFall { 0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1);}100%{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--tr)) scale(0.4);} }
+    .confetti-burst { position:fixed;inset:0;pointer-events:none;z-index:999; }
+  </style>
+</head>
+<body>
+
+<div class="petals-bg" id="petals"></div>
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
+
+<div class="card">
+  <div class="deco-bar"></div>
+  <div class="progress">
+    <div class="dot active" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
+  </div>
+
+  <!-- ══ SCREEN 1: Welcome ══ -->
+  <div class="screen active" id="screen1">
+    <span class="deco-icon">💌</span>
+    <div class="badge">✨ A little something just for you ✨</div>
+    <h1>Welcome to my heart,<br/><span>Bubu</span> 🌹</h1>
+    <div class="divider">❤</div>
+    <p class="subtitle">
+      I made this little corner of the internet<br/>
+      just for you — because some feelings<br/>
+      are simply too big for a text message.<br/><br/>
+      So take a breath, relax those pretty eyes,<br/>
+      and let me ask you something…
+    </p>
+    <button class="btn btn-primary" onclick="goTo(2)">Open my heart &rarr;</button>
+  </div>
+
+  <!-- ══ SCREEN 2: Will you be my Valentine ══ -->
+  <div class="screen" id="screen2">
+    <span class="deco-icon">💝</span>
+    <div class="badge">💫 9 Months & Still Falling 💫</div>
+    <h1>My Dearest <span>Bubu,</span></h1>
+    <div class="divider">❤</div>
+    <p class="subtitle">
+      Nine months ago, you walked into my life<br/>
+      and turned every ordinary Tuesday into<br/>
+      the most beautiful kind of magic.<br/><br/>
+      On this Valentine's Day — our first as <em>us</em> —<br/>
+      I want to ask you something important…
+    </p>
+    <p class="big-q">Will you be my Valentine? 🌹</p>
+    <div class="btn-group">
+      <button class="btn btn-yes big" onclick="goTo(3)">💖 Yes, forever & always!</button>
+      <br/>
+      <button class="btn btn-yes" onclick="goTo(3)">🌸 Obviously, yes!</button>
+      <button class="btn btn-yes gold" onclick="goTo(3)">✨ A thousand times, yes!</button>
+      <button class="btn btn-yes soft" onclick="goTo(3)">🥰 With all my heart, yes!</button>
+      <br/>
+      <button class="btn btn-no" id="noBtn1" onclick="blockNo('noBtn1')">No</button>
+    </div>
+    <p class="note">(psst… one of those buttons has been disabled by the universe 😏)</p>
+  </div>
+
+  <!-- ══ SCREEN 3: Will you be forever with me ══ -->
+  <div class="screen" id="screen3">
+    <span class="deco-icon">🌙</span>
+    <div class="badge">💫 One More Question 💫</div>
+    <h1>But wait,<br/><span>Bubu…</span></h1>
+    <div class="divider">❤</div>
+    <p class="subtitle">
+      Nine months have felt like the most beautiful,<br/>
+      fleeting dream — and I never want to wake up.<br/><br/>
+      You're my calm, my chaos,<br/>
+      my favourite everything in this world.<br/>
+      So I have to ask you this…
+    </p>
+    <p class="big-q">Will you stay with me — forever? 🌙</p>
+    <div class="btn-group">
+      <button class="btn btn-yes big" onclick="goTo(4)">💞 Yes, forever isn't even enough!</button>
+      <br/>
+      <button class="btn btn-yes" onclick="goTo(4)">🌹 Always & beyond!</button>
+      <button class="btn btn-yes gold" onclick="goTo(4)">✨ Every single day, yes!</button>
+      <button class="btn btn-yes soft" onclick="goTo(4)">🫶 Till the last star, yes!</button>
+      <br/>
+      <button class="btn btn-no" id="noBtn2" onclick="blockNo('noBtn2')">No</button>
+    </div>
+    <p class="note">(that "No" button is purely decorative, darling 😌)</p>
+  </div>
+
+  <!-- ══ SCREEN 4: Kartik Aaryan ══ -->
+  <div class="screen" id="screen4">
+    <span class="deco-icon">😏</span>
+    <div class="badge">⭐ The Most Important Question ⭐</div>
+    <h1>Okay <span>Bubu,</span><br/>last one… 👀</h1>
+    <div class="divider">❤</div>
+    <p class="subtitle">
+      I asked about Valentine's. I asked about forever.<br/>
+      But now comes the question that<br/>
+      really, truly, deeply matters the most…
+    </p>
+    <div class="kartik-box">
+      <p>Kartik Aaryan is lovely. Truly. A fine actor.<br/>
+      But between you and me — he doesn't wake up<br/>
+      every morning thinking about you the way I do. 😌<br/>
+      He doesn't know how you take your chai,<br/>
+      or what makes you laugh at 2am. I do. 🥹</p>
+    </div>
+    <p class="big-q">Do you accept that I'm better looking<br/>than Kartik Aaryan? 😎✨</p>
+    <div class="btn-group">
+      <button class="btn btn-yes big" onclick="goTo(5)">😍 Obviously YES, no competition!</button>
+      <br/>
+      <button class="btn btn-yes" onclick="goTo(5)">👑 He wishes he was you!</button>
+      <button class="btn btn-yes gold" onclick="goTo(5)">✨ You're MY Kartik & so much more!</button>
+      <button class="btn btn-yes soft" onclick="goTo(5)">🔥 You're hotter, end of story!</button>
+      <br/>
+      <button class="btn btn-no" id="noBtn3" onclick="blockNo('noBtn3')">No</button>
+    </div>
+    <p class="note">(the "No" button has been permanently removed from existence 🚫)</p>
+  </div>
+
+  <!-- ══ SCREEN 5: Final ══ -->
+  <div class="screen" id="screen5">
+    <span class="final-heart">🥰</span>
+    <h1 class="shimmer-text">I already knew…</h1>
+    <div class="divider">❤</div>
+    <p class="subtitle">
+      But I just needed to hear it from you. 💌<br/><br/>
+      Nine months of your laugh, your voice,<br/>
+      your warmth, your beautiful chaos —<br/>
+      and I'd choose you in every universe,<br/>
+      every lifetime, every single time.
+    </p>
+    <div class="divider">✦ ❤ ✦</div>
+    <p style="font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--gold);font-style:italic;margin-top:10px;line-height:1.75;">
+      Happy 9 Months &amp; Happy Valentine's Day,<br/>
+      my beautiful Bubu. 🌹
+    </p>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:0.88rem;color:var(--text);opacity:0.5;margin-top:16px;">
+      Forever yours — always &amp; beyond. 💋
+    </p>
+  </div>
+
+</div>
+
+<div class="confetti-burst" id="confetti"></div>
+
+<script>
+  /* petals */
+  const emojis = ['🌸','🌹','💕','✨','🌷','💖','🥀'];
+  const pc = document.getElementById('petals');
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div'); p.className='petal';
+    p.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(6+Math.random()*10)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.fontSize=(0.9+Math.random()*0.9)+'rem';
+    pc.appendChild(p);
+  }
+
+  function goTo(n){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('screen'+n).classList.add('active');
+    for(let i=1;i<=4;i++){
+      const d=document.getElementById('d'+i);
+      if(!d) continue;
+      d.classList.remove('active','done');
+      if(i<n)  d.classList.add('done');
+      if(i===n && n<=4) d.classList.add('active');
+    }
+    if(n===5) launchConfetti();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  const noLines=['🚫 Nope!','❌ Nice try!','🙅 Not happening!','😂 Come on now!','💀 Never!'];
+  let noTaps=0;
+  function blockNo(id){
+    const btn=document.getElementById(id);
+    btn.classList.remove('no-shake');
+    void btn.offsetWidth;
+    btn.classList.add('no-shake');
+    const orig=btn.textContent;
+    btn.textContent=noLines[noTaps%noLines.length]; noTaps++;
+    setTimeout(()=>{ btn.textContent=orig; btn.classList.remove('no-shake'); },900);
+  }
+
+  function launchConfetti(){
+    const cont=document.getElementById('confetti'); cont.innerHTML='';
+    const cols=['#e8304a','#d4a853','#f9c8d0','#fff','#a80024','#fce4ec','#ff6b8a','#ffe0e8'];
+    for(let i=0;i<110;i++){
+      const c=document.createElement('div'); c.className='conf';
+      c.style.left=(15+Math.random()*70)+'vw';
+      c.style.top=(10+Math.random()*40)+'vh';
+      c.style.background=cols[Math.floor(Math.random()*cols.length)];
+      c.style.borderRadius=Math.random()>0.5?'50%':'2px';
+      c.style.setProperty('--tx',(Math.random()*320-160)+'px');
+      c.style.setProperty('--ty',(Math.random()*320-60)+'px');
+      c.style.setProperty('--tr',(Math.random()*720-360)+'deg');
+      c.style.animationDelay=(Math.random()*0.6)+'s';
+      c.style.animationDuration=(1.2+Math.random()*1.2)+'s';
+      cont.appendChild(c);
+    }
+  }
+</script>
+</body>
+</html>
